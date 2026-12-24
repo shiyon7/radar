@@ -221,3 +221,37 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# C++
+*.exe
+*.o
+*.obj
+*.out
+*.dll
+*.so
+*.a
+*.lib
+*.pdb
+
+# Arduino
+build/
+*.elf
+*.hex
+*.bin
+*.map
+*.eep
+*.d
+
+# vsc
+.vscode/
+!.vscode/extensions.json
+
+# Systeme
+.DS_Store
+Thumbs.db
+desktop.ini.DS_Store
+Thumbs.db
+desktop.ini
+
+# log
+*.log
