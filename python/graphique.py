@@ -1,4 +1,5 @@
 import pygame
+from queue import Empty
 
 class Point:
     def __init__(self, x, y):
@@ -6,26 +7,33 @@ class Point:
         self.y = y
 
 class App:
-    def __init__(self, x, y, mesure):
+    def __init__(self, x, y, mesures, stop_event):
         pygame.init()
         self.x = x
         self.y = y
-        self.mesure = mesure
+        self.mesures = mesures
+        self.stop_event = stop_event
         self.screen = pygame.display.set_mode((1200, 700))
         self.clock = pygame.time.Clock()
         self.run = True
         self.points = []
 
-    def point(self):
-        self.points.append(Point(self.mesure[0], self.mesure[1]))
+    def point(self, mesure):
+        self.points.append(Point(round(mesure[0]), round(mesure[1])))
 
     def update(self):
         while self.run:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     self.run = False
+                    self.stop_event.set()
+            while True:
+                try:
+                    mesure = self.mesures.get_nowait()
+                    self.point(mesure)
+                except Empty:
+                    break
             self.screen.fill("black")
-            self.point()
             self.draw()
             pygame.display.flip()
             self.clock.tick(60)

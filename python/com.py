@@ -3,7 +3,7 @@ import time
 
 class Arduino:
     def __init__(self, port):
-        self.ser = serial.Serial(port, 9600, timeout=1)
+        self.ser = serial.Serial(port, 9600, timeout=6)
         time.sleep(2)
 
     def send(self,mess):
