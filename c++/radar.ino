@@ -26,8 +26,7 @@ void loop() {
         Chlo.write(angle);
         angle += 5;
         previous = current;
-        Serial.println(angle);
-        Serial.println(dist);
+        Serial.println(angle, dist);
     }
     if (angle > 180) {
         angle = 0;
