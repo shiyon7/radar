@@ -1,15 +1,10 @@
 #define TRIG_pin 2
 #define ECHO_pin 3
-#define LED_R 4
-#define LED_V 5
 
-String message = "";
 int dist = 0;
 void setup() {
     pinMode(TRIG_pin, OUTPUT);
     pinMode(ECHO_pin, INPUT);
-    pinMode(LED_R, OUTPUT);
-    pinMode(LED_V, OUTPUT);
     Serial.begin(9600);
 }
 
@@ -25,5 +20,5 @@ void loop() {
 
     Serial.println(dist);
 
-    delay(20);
+    delay(200);
 }

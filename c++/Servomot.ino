@@ -15,7 +15,7 @@ Void setup() {
 
 Void loop(){
     current = millis();
-    if (current - previous > interval) {
+    if (current - previous >= interval) {
         Chlo.write(angle);
         angle += 5;
         previous = current;
