@@ -11,8 +11,11 @@ Le projet utilise plusieurs langages :
 - **Python** : réception des données et affichage graphique du radar.
 
 # Python -> Arduino (ordres)
-type : commande :actions rouge : allume la led rouge vert allume la led verte
+type : commande :actions 
+rouge : allume la led rouge 
+vert allume la led verte
 
 # Arduino -> Python (informations)
 
-type: message :signification dist : distance donné par le capteur
+type: message :signification 
+dist : distance donné par le capteur
