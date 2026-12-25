@@ -10,12 +10,7 @@ Le projet utilise plusieurs langages :
 - **Arduino (C++)** : contrôle des composants électroniques et acquisition des distances.
 - **Python** : réception des données et affichage graphique du radar.
 
-# Python -> Arduino (ordres)
-type : commande :actions 
-rouge : allume la led rouge 
-vert allume la led verte
-
 # Arduino -> Python (informations)
 
-type: message :signification 
-dist : distance donné par le capteur
+- type: message :signification 
+- angle, dist : l'angle et la distance des capteur
