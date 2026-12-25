@@ -32,6 +32,6 @@ class App:
         pygame.quit()
 
     def draw(self):
-        pygame.draw.circle(self.screen, "green", (self.x,self.y), 300)
+        pygame.draw.circle(self.screen, "green", (self.x,self.y), 500)
         for p in self.points:
             pygame.draw.circle(self.screen, "white", (p.x, p.y), 10)
