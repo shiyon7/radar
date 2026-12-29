@@ -9,28 +9,33 @@ int interval = 5000;
 int angle = 0;
 int dist = 0;
 
-Servo Chlo;
+Servo Clo;
 
+list<int> données;
 void setup() {
     pinMode(TRIG_pin, OUTPUT);
     pinMode(ECHO_pin, INPUT);
-    Chlo.attach(9);
+    Clo.attach(9);
     Serial.begin(9600);
-    Chlo.write(angle);
+    Clo.write(angle);
 }
 
 
 void loop() {
     current = millis();
     if (current - previous >= interval) {
-        Chlo.write(angle);
+        Clo.write(angle);
         angle += 5;
         previous = current;
-        Serial.println(angle, dist);
+        données.push_front(angle);
+        données.push_back(dist);
+        Serial.println(données);
+        données.pop_front();
+        données.pop_back();
     }
     if (angle > 180) {
         angle = 0;
-        Chlo.write(angle);
+        Clo.write(angle);
     }
     digitalWrite(TRIG_pin, LOW);
     delayMicroseconds(2);
