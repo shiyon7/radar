@@ -16,7 +16,7 @@ def lire_message():
     message = robot.receive()
     if not message:
         return None
-    return [int(x) for x in robot.receive().split(",")]
+    return [int(x) for x in message.split(",")]
 
 def position(x, y, angle, dist):
     rad = np.deg2rad(angle)
@@ -30,7 +30,7 @@ def calcul():
             result = lire_message()
             if result is None:
                 continue
-            angle, dist = lire_message()
+            angle, dist = result
             mesure = position(x, y, angle, dist)
             mesures.put(mesure)
     finally:
