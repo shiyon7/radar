@@ -1,4 +1,5 @@
 #include <Servo.h>
+#include <List.hpp>
 #define TRIG_pin 2
 #define ECHO_pin 3
 
@@ -11,7 +12,7 @@ int dist = 0;
 
 Servo Clo;
 
-list<int> données;
+List<int> donnees;
 void setup() {
     pinMode(TRIG_pin, OUTPUT);
     pinMode(ECHO_pin, INPUT);
@@ -27,11 +28,11 @@ void loop() {
         Clo.write(angle);
         angle += 5;
         previous = current;
-        données.push_front(angle);
-        données.push_back(dist);
-        Serial.println(données);
-        données.pop_front();
-        données.pop_back();
+        donnees.add(angle);
+        donnees.add(dist);
+        Serial.println(donnees.get(0));
+        Serial.println(donnees.get(1));
+        donnees.clear();
     }
     if (angle > 180) {
         angle = 0;
@@ -47,5 +48,4 @@ void loop() {
 
     delay(200);
 
-}
-
+} 
